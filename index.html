@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RecipeJS - Your Functional Cooking Companion</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header>
+    <h1>🍳 RecipeJS</h1>
+    <p>Your Functional Cooking Companion</p>
+  </header>
+
+  <main>
+
+    <!-- CONTROLS -->
+    <section class="controls">
+      <div class="filters">
+        <button data-filter="all">All</button>
+        <button data-filter="easy">Easy</button>
+        <button data-filter="medium">Medium</button>
+        <button data-filter="hard">Hard</button>
+        <button data-filter="quick">Quick (&lt; 30 min)</button>
+      </div>
+
+      <div class="sorts">
+        <button data-sort="name">Sort Name</button>
+        <button data-sort="time">Sort Time</button>
+      </div>
+    </section>
+
+    <!-- RECIPES -->
+    <div id="recipe-container"></div>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
