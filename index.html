@@ -9,20 +9,17 @@
 
 <body>
 
-  <!-- HEADER -->
   <header>
     <h1>🍳 RecipeJS</h1>
     <p>Your Functional Cooking Companion</p>
   </header>
 
-  <!-- MAIN -->
   <main>
 
-    <!-- FILTER + SORT CONTROLS -->
+    <!-- CONTROLS -->
     <section class="controls">
-
       <div class="filters">
-        <button data-filter="all">All Recipes</button>
+        <button data-filter="all">All</button>
         <button data-filter="easy">Easy</button>
         <button data-filter="medium">Medium</button>
         <button data-filter="hard">Hard</button>
@@ -30,20 +27,16 @@
       </div>
 
       <div class="sorts">
-        <button data-sort="name">Sort Name (A–Z)</button>
-        <button data-sort="time">Sort Time (Fastest)</button>
+        <button data-sort="name">Sort Name</button>
+        <button data-sort="time">Sort Time</button>
       </div>
-
     </section>
 
-    <!-- RECIPE GRID -->
-    <div id="recipe-container">
-      <!-- Recipe cards rendered by JS -->
-    </div>
+    <!-- RECIPES -->
+    <div id="recipe-container"></div>
 
   </main>
 
   <script src="app.js"></script>
-
 </body>
 </html>

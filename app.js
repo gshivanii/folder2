@@ -1,124 +1,228 @@
-// ==========================
-// ORIGINAL DATA (DO NOT MUTATE)
-// ==========================
+// ===============================
+// IIFE MODULE
+// ===============================
 
-const recipes = [
-  { id: 1, title: "Garlic Butter Pasta", time: 25, difficulty: "easy", description: "Simple pasta tossed in garlic butter.", category: "pasta" },
-  { id: 2, title: "Classic Omelette", time: 15, difficulty: "easy", description: "Fluffy omelette with veggies.", category: "breakfast" },
-  { id: 3, title: "Chicken Fried Rice", time: 35, difficulty: "medium", description: "Rice stir fried with chicken.", category: "rice" },
-  { id: 4, title: "Paneer Butter Masala", time: 50, difficulty: "medium", description: "Creamy tomato paneer curry.", category: "curry" },
-  { id: 5, title: "Beef Wellington", time: 90, difficulty: "hard", description: "Tender beef baked in pastry.", category: "meat" },
-  { id: 6, title: "Biryani", time: 75, difficulty: "hard", description: "Layered rice with spices and meat.", category: "rice" },
-  { id: 7, title: "Caesar Salad", time: 20, difficulty: "easy", description: "Fresh salad with dressing.", category: "salad" },
-  { id: 8, title: "Lasagna", time: 70, difficulty: "medium", description: "Layered pasta with cheese.", category: "pasta" }
-];
+const RecipeApp = (() => {
 
-// ==========================
-// STATE
-// ==========================
+  // ===============================
+  // DATA
+  // ===============================
 
-let currentFilter = "all";
-let currentSort = "none";
+  const recipes = [
+    {
+      id: 1,
+      title: "Garlic Butter Pasta",
+      time: 25,
+      difficulty: "easy",
+      description: "Simple garlic butter pasta.",
+      ingredients: ["Pasta", "Garlic", "Butter", "Salt"],
+      steps: [
+        "Boil pasta",
+        "Cook garlic in butter",
+        "Mix pasta with sauce"
+      ]
+    },
 
-// ==========================
-// DOM
-// ==========================
+    {
+      id: 2,
+      title: "Chicken Fried Rice",
+      time: 35,
+      difficulty: "medium",
+      description: "Fried rice with chicken.",
+      ingredients: ["Rice", "Chicken", "Egg", "Soy Sauce"],
+      steps: [
+        "Cook chicken",
+        {
+          step: "Prepare rice mixture",
+          substeps: [
+            "Scramble eggs",
+            "Add rice",
+            "Add soy sauce"
+          ]
+        },
+        "Mix everything"
+      ]
+    },
 
-const recipeContainer = document.querySelector("#recipe-container");
-const filterButtons = document.querySelectorAll("[data-filter]");
-const sortButtons = document.querySelectorAll("[data-sort]");
+    {
+      id: 3,
+      title: "Biryani",
+      time: 75,
+      difficulty: "hard",
+      description: "Layered rice and meat dish.",
+      ingredients: ["Rice", "Chicken", "Spices", "Onions"],
+      steps: [
+        "Cook rice partially",
+        {
+          step: "Prepare masala",
+          substeps: [
+            "Fry onions",
+            "Add spices",
+            {
+              step: "Cook chicken gravy",
+              substeps: ["Add chicken", "Cook until soft"]
+            }
+          ]
+        },
+        "Layer rice and masala",
+        "Cook on low flame"
+      ]
+    }
+  ];
 
-// ==========================
-// PURE FILTER FUNCTION
-// ==========================
+  // ===============================
+  // STATE
+  // ===============================
 
-const filterRecipes = (recipesArray, filterType) => {
-  if (filterType === "easy") return recipesArray.filter(r => r.difficulty === "easy");
-  if (filterType === "medium") return recipesArray.filter(r => r.difficulty === "medium");
-  if (filterType === "hard") return recipesArray.filter(r => r.difficulty === "hard");
-  if (filterType === "quick") return recipesArray.filter(r => r.time < 30);
-  return recipesArray;
-};
+  let currentFilter = "all";
+  let currentSort = "none";
 
-// ==========================
-// PURE SORT FUNCTION
-// ==========================
+  // ===============================
+  // DOM
+  // ===============================
 
-const sortRecipes = (recipesArray, sortType) => {
+  const recipeContainer = document.querySelector("#recipe-container");
 
-  if (sortType === "name") {
-    return [...recipesArray].sort((a, b) =>
-      a.title.localeCompare(b.title)
-    );
-  }
+  // ===============================
+  // FILTER
+  // ===============================
 
-  if (sortType === "time") {
-    return [...recipesArray].sort((a, b) =>
-      a.time - b.time
-    );
-  }
+  const filterRecipes = (arr, filter) => {
+    if (filter === "easy") return arr.filter(r => r.difficulty === "easy");
+    if (filter === "medium") return arr.filter(r => r.difficulty === "medium");
+    if (filter === "hard") return arr.filter(r => r.difficulty === "hard");
+    if (filter === "quick") return arr.filter(r => r.time < 30);
+    return arr;
+  };
 
-  return recipesArray;
-};
+  // ===============================
+  // SORT
+  // ===============================
 
-// ==========================
-// CARD TEMPLATE
-// ==========================
+  const sortRecipes = (arr, sortType) => {
+    if (sortType === "name") return [...arr].sort((a,b)=>a.title.localeCompare(b.title));
+    if (sortType === "time") return [...arr].sort((a,b)=>a.time-b.time);
+    return arr;
+  };
 
-const createRecipeCard = (recipe) => `
-  <div class="recipe-card" data-id="${recipe.id}">
-    <h3>${recipe.title}</h3>
+  // ===============================
+  // RECURSIVE STEP RENDER
+  // ===============================
 
-    <div class="recipe-meta">
-      <span>⏱️ ${recipe.time} min</span>
-      <span class="difficulty ${recipe.difficulty}">
-        ${recipe.difficulty}
-      </span>
+  const renderStepsRecursive = (steps) => {
+    return `
+      <ul>
+        ${steps.map(step => {
+          if (typeof step === "string") {
+            return `<li>${step}</li>`;
+          }
+          return `
+            <li>
+              ${step.step}
+              ${renderStepsRecursive(step.substeps)}
+            </li>
+          `;
+        }).join("")}
+      </ul>
+    `;
+  };
+
+  // ===============================
+  // CARD TEMPLATE
+  // ===============================
+
+  const createCard = (recipe) => `
+    <div class="recipe-card" data-id="${recipe.id}">
+      <h3>${recipe.title}</h3>
+
+      <div class="recipe-meta">
+        <span>⏱ ${recipe.time} min</span>
+        <span class="difficulty ${recipe.difficulty}">
+          ${recipe.difficulty}
+        </span>
+      </div>
+
+      <p>${recipe.description}</p>
+
+      <button class="toggle-btn" data-action="steps">
+        Show Steps
+      </button>
+
+      <button class="toggle-btn" data-action="ingredients">
+        Show Ingredients
+      </button>
+
+      <div class="recipe-details hidden" data-section="steps">
+        ${renderStepsRecursive(recipe.steps)}
+      </div>
+
+      <div class="recipe-details hidden" data-section="ingredients">
+        <ul>
+          ${recipe.ingredients.map(i=>`<li>${i}</li>`).join("")}
+        </ul>
+      </div>
     </div>
+  `;
 
-    <p>${recipe.description}</p>
-  </div>
-`;
+  // ===============================
+  // RENDER
+  // ===============================
 
-// ==========================
-// RENDER FUNCTION
-// ==========================
+  const renderRecipes = (arr) => {
+    recipeContainer.innerHTML = arr.map(createCard).join("");
+  };
 
-const renderRecipes = (recipesArray) => {
-  recipeContainer.innerHTML =
-    recipesArray.map(createRecipeCard).join("");
-};
+  // ===============================
+  // UPDATE FLOW
+  // ===============================
 
-// ==========================
-// CENTRAL UPDATE FLOW
-// ==========================
+  const updateDisplay = () => {
+    const filtered = filterRecipes(recipes, currentFilter);
+    const sorted = sortRecipes(filtered, currentSort);
+    renderRecipes(sorted);
+  };
 
-const updateDisplay = () => {
-  const filtered = filterRecipes(recipes, currentFilter);
-  const sorted = sortRecipes(filtered, currentSort);
-  renderRecipes(sorted);
-};
+  // ===============================
+  // EVENT DELEGATION
+  // ===============================
 
-// ==========================
-// EVENTS
-// ==========================
+  document.addEventListener("click", (e) => {
 
-filterButtons.forEach(btn => {
-  btn.addEventListener("click", () => {
-    currentFilter = btn.dataset.filter;
-    updateDisplay();
+    // FILTER
+    if (e.target.dataset.filter) {
+      currentFilter = e.target.dataset.filter;
+      updateDisplay();
+    }
+
+    // SORT
+    if (e.target.dataset.sort) {
+      currentSort = e.target.dataset.sort;
+      updateDisplay();
+    }
+
+    // TOGGLE DETAILS
+    if (e.target.dataset.action) {
+      const card = e.target.closest(".recipe-card");
+      const section = card.querySelector(
+        `[data-section="${e.target.dataset.action}"]`
+      );
+      section.classList.toggle("hidden");
+    }
+
   });
-});
 
-sortButtons.forEach(btn => {
-  btn.addEventListener("click", () => {
-    currentSort = btn.dataset.sort;
-    updateDisplay();
-  });
-});
+  // ===============================
+  // INIT
+  // ===============================
 
-// ==========================
-// INITIAL LOAD
-// ==========================
+  const init = () => updateDisplay();
 
-updateDisplay();
+  return { init };
+
+})();
+
+// ===============================
+// START APP
+// ===============================
+
+RecipeApp.init();
