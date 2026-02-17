@@ -9,20 +9,40 @@
 
 <body>
 
-  <!-- Header Section -->
+  <!-- HEADER -->
   <header>
     <h1>🍳 RecipeJS</h1>
     <p>Your Functional Cooking Companion</p>
   </header>
 
-  <!-- Main Content -->
+  <!-- MAIN -->
   <main>
+
+    <!-- FILTER + SORT CONTROLS -->
+    <section class="controls">
+
+      <div class="filters">
+        <button data-filter="all">All Recipes</button>
+        <button data-filter="easy">Easy</button>
+        <button data-filter="medium">Medium</button>
+        <button data-filter="hard">Hard</button>
+        <button data-filter="quick">Quick (&lt; 30 min)</button>
+      </div>
+
+      <div class="sorts">
+        <button data-sort="name">Sort Name (A–Z)</button>
+        <button data-sort="time">Sort Time (Fastest)</button>
+      </div>
+
+    </section>
+
+    <!-- RECIPE GRID -->
     <div id="recipe-container">
-      <!-- Recipe cards will be rendered here by JavaScript -->
+      <!-- Recipe cards rendered by JS -->
     </div>
+
   </main>
 
-  <!-- JavaScript File -->
   <script src="app.js"></script>
 
 </body>
